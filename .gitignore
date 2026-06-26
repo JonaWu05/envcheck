@@ -1,0 +1,23 @@
+# 編譯產物
+/envcheck
+/envcheck.exe
+*.exe
+*.dll
+*.so
+*.dylib
+
+# 測試與覆蓋率輸出
+*.test
+*.out
+coverage.txt
+
+# 實際的環境變數檔（不應進版控）
+.env
+.env.local
+.env.*.local
+
+# 編輯器 / 作業系統
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,36 @@
+name: CI
+
+# 觸發時機：推到 main 分支，或對 main 開 PR 時
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: 編譯與測試
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. 把這個 repo 的程式碼抓到虛擬機上
+      - name: 取出程式碼
+        uses: actions/checkout@v4
+
+      # 2. 安裝 Go（版本對應 go.mod 的設定）
+      - name: 安裝 Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+
+      # 3. 靜態檢查：找出可疑的寫法
+      - name: go vet
+        run: go vet ./...
+
+      # 4. 執行所有測試
+      - name: go test
+        run: go test -v ./...
+
+      # 5. 確認可以成功編譯
+      - name: go build
+        run: go build ./...
